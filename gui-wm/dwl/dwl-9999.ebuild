@@ -44,6 +44,10 @@ CDEPEND="
 	)
 "
 
+# foot 已从 gui-apps/ 搬到 gui-terms/：旧 Portage 里只有 gui-apps/foot，
+# 新 Portage 里只有 gui-terms/foot。用 || (any-of) 组两种环境都能解析——
+# Portage 按顺序挑第一个"存在且可用"的候选，缺失的那个直接跳过（不报错）。
+# 以后确认所有目标环境都换到 gui-terms 后，可以把 gui-apps/foot 这行删掉。
 RDEPEND="
 	${CDEPEND}
 	X? (
@@ -53,7 +57,10 @@ RDEPEND="
 		gui-apps/wmenu
 	)
 	foot? (
-		gui-apps/foot
+		|| (
+			gui-terms/foot
+			gui-apps/foot
+		)
 	)
 	grim? (
 		gui-apps/grim
