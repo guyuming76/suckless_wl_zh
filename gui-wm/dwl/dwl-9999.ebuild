@@ -150,7 +150,6 @@ src_install() {
 	doins xdg_run_user
 	doins dwl.sh
 	doins dwlstart.sh
-	doins screenshot.sh
 
 	if use xwlclip; then
 		# xwlclip 的 Makefile 用 install -Dm755 xwlclip $(PREFIX)/bin/xwlclip，
